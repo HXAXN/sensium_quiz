@@ -10,8 +10,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
-/* 바탕은 모든 화면에서 흰색에 가까운 쿨그레이 하나다. 색은 그림이 맡는다 */
-:root{--c:#f2f4f6}
+/* 바탕은 모든 화면에서 연한 세이지 하나다. 색은 그림이 맡는다 */
+:root{--c:#ebf0e7}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--c);color:#111;color-scheme:light;font:17px/1.65 "Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
 h1,h2,p{margin:0}h1,h2{font-weight:900;line-height:1.08;letter-spacing:-.045em;text-wrap:balance}[tabindex="-1"]:focus{outline:0}
@@ -186,7 +186,7 @@ async function card(ok,r){
  const all='이 음악, 어떤 그림일까?'+r.n+r.role+r.life+r.brief+url;
  await Promise.race([Promise.all([500,700,900].map(w=>document.fonts.load(`${w} 40px "Noto Sans KR"`,all))),new Promise(y=>setTimeout(y,4000))]).catch(()=>{});
  const [f,...ps]=await Promise.all([img('data:image/svg+xml,'+encodeURIComponent(face(r.k))),...Q.map(q=>img(`img/${q.a}.jpg`))]);
- x.fillStyle='#f2f4f6';x.fillRect(0,0,W,H);x.fillStyle='#111';
+ x.fillStyle='#ebf0e7';x.fillRect(0,0,W,H);x.fillStyle='#111';
  txt('이 음악, 어떤 그림일까?',72,112,700,42);x.drawImage(f,50,196,410,410);
  // 낱말 단위로 줄을 바꿔 쓰고, 다음 줄의 위치를 돌려준다
  const para=(s,X,Y,w,z,lh)=>{x.font=`${w} ${z}px "Noto Sans KR",sans-serif`;let l='';for(const v of s.split(' ')){const m=l?l+' '+v:v;if(x.measureText(m).width>W-72-X){x.fillText(l,X,Y);Y+=lh;l=v}else l=m}x.fillText(l,X,Y);return Y+lh};
